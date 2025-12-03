@@ -4,16 +4,22 @@ import toast from 'react-hot-toast';
 
 const InputSection = ({ onConfigUpdate }) => {
   const [fullUrl, setFullUrl] = useState('https://eacademics.iitd.ac.in/sportal/getCommonQueryWithId/b5cdcde8-cb9a-11ec-8bf3-005056b25364?drive=1&action=2&userid=162371&_=1764179786714');
-  const [cookie, setCookie] = useState('JSESSIONID=A23F22289F35AEDBB5CF13EA1D5CE4D2');
+  const [cookie, setCookie] = useState('A23F22289F35AEDBB5CF13EA1D5CE4D2');
+
+  // Helper to format cookie
+  const formatCookie = (c) => {
+    const trimmed = c.trim();
+    return trimmed.startsWith('JSESSIONID=') ? trimmed : `JSESSIONID=${trimmed}`;
+  };
 
   // Initialize config on mount
   useEffect(() => {
-    onConfigUpdate(fullUrl, cookie);
+    onConfigUpdate(fullUrl, formatCookie(cookie));
   }, []);
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    onConfigUpdate(fullUrl, cookie);
+    onConfigUpdate(fullUrl, formatCookie(cookie));
     toast.success("Configuration updated successfully!");
   };
 
@@ -50,10 +56,13 @@ const InputSection = ({ onConfigUpdate }) => {
               value={cookie}
               onChange={(e) => setCookie(e.target.value)}
               className="w-full bg-black/20 border border-white/10 rounded-lg px-4 py-3 text-white placeholder-white/30 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all"
-              placeholder="JSESSIONID=..."
+              placeholder="Paste the ID (e.g., 416D...)"
               required
             />
           </div>
+          <p className="text-xs text-blue-300/70 mt-1">
+            Find this in DevTools (F12) &rarr; Application &rarr; Cookies. Look for <code>JSESSIONID</code>.
+          </p>
         </div>
 
         <button

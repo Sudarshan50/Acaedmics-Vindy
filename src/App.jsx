@@ -65,7 +65,11 @@ function App() {
           if (err.code === "ERR_NETWORK") {
               errorMessage = "CORS/Network Error: Check Proxy.";
           } else if (err.response) {
-              errorMessage = `HTTP Error: ${err.response.status}`;
+              if (err.response.status === 302) {
+                  errorMessage = "Session Expired (302): Please update your Cookie.";
+              } else {
+                  errorMessage = `HTTP Error: ${err.response.status}`;
+              }
           }
       }
       
