@@ -1,0 +1,22 @@
+export const USERS = [
+  { name: "Prem Bhugra", uid: "161932" },
+  { name: "Yugal Kishore Misra", uid: "161933" },
+  { name: "Rahul Arvind Masand", uid: "162371" },
+  { name: "Shreshth Kumar", uid: "162372" },
+  { name: "Saket Kumar Singh", uid: "162373" },
+  { name: "Snigdhadyut Dash", uid: "162377" },
+  { name: "Dhruv Upadhyay", uid: "162379" },
+  { name: "Anas Faham", uid: "162380" },
+  { name: "Yuvraj Singh", uid: "162387" },
+  { name: "Ninad Narsing Gawade", uid: "162388" },
+  { name: "Shaurya Kumar Maurya", uid: "162390" },
+  { name: "Sakhare Yash Balram", uid: "162391" },
+  { name: "Utkarsh Maruti Nevase", uid: "162394" },
+  { name: "Anubhav Sahu", uid: "162395" },
+  { name: "Sushant Yadav", uid: "162396" },
+  { name: "Chinmay Yadav", uid: "162397" },
+  { name: "Shubham Chawla", uid: "162402" },
+  { name: "Abhishek Kumar", uid: "162403" },
+  { name: "Ritesh Rishi", uid: "162404" },
+  { name: "Sudarshan Kumar Oraon", uid: "162406" }
+];
