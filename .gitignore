@@ -121,3 +121,7 @@ dist
 
 # Vercel
 .vercel
+
+# Cache folder for grades
+public/cache/
+public/debug_response.html

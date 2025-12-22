@@ -1,10 +1,12 @@
 import React, { useState, useEffect } from 'react';
-import { Settings, Link as LinkIcon, Key, Save } from 'lucide-react';
+import axios from 'axios';
+import { Settings, Link as LinkIcon, Key, Save, Loader2 } from 'lucide-react';
 import toast from 'react-hot-toast';
 
 const InputSection = ({ onConfigUpdate }) => {
   const [fullUrl, setFullUrl] = useState('https://eacademics.iitd.ac.in/sportal/getCommonQueryWithId/b5cdcde8-cb9a-11ec-8bf3-005056b25364?drive=1&action=2&userid=162371&_=1764179786714');
   const [cookie, setCookie] = useState('A23F22289F35AEDBB5CF13EA1D5CE4D2');
+  const [isUpdating, setIsUpdating] = useState(false);
 
   // Helper to format cookie
   const formatCookie = (c) => {
@@ -17,10 +19,36 @@ const InputSection = ({ onConfigUpdate }) => {
     onConfigUpdate(fullUrl, formatCookie(cookie));
   }, []);
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    onConfigUpdate(fullUrl, formatCookie(cookie));
-    toast.success("Configuration updated successfully!");
+    setIsUpdating(true);
+    
+    const toastId = toast.loading("Updating...");
+    
+    try {
+      // Call update-cookie endpoint to validate and cache grades
+      const response = await axios.post(import.meta.env.VITE_API_URL || '/api/proxy', {
+        action: 'update-cookie',
+        cookie: cookie.trim()
+      });
+      
+      const data = response.data;
+      
+      if (data.status === 'success') {
+        onConfigUpdate(fullUrl, formatCookie(cookie));
+        toast.success("Cookie updated successfully", { id: toastId });
+      } else {
+        toast.error(data.error || "Failed to update cookie", { id: toastId });
+      }
+    } catch (err) {
+      console.error("Cookie update error:", err);
+      toast.error(
+        "It seems that your cookie is invalid. Try copy-pasting it again.",
+        { id: toastId }
+      );
+    } finally {
+      setIsUpdating(false);
+    }
   };
 
   return (
@@ -60,17 +88,23 @@ const InputSection = ({ onConfigUpdate }) => {
               required
             />
           </div>
-          <p className="text-xs text-blue-300/70 mt-1">
-            Find this in DevTools (F12) &rarr; Application &rarr; Cookies. Look for <code>JSESSIONID</code>.
-          </p>
+          
+          {/* How to use tip */}
+          <div className="mt-4 inline-flex items-center gap-2 px-4 py-3 bg-amber-500/20 border border-amber-400/40 rounded-lg animate-pulse">
+            <span className="text-amber-300 text-lg">💡</span>
+            <p className="text-xs sm:text-sm text-amber-200">
+              <strong className="text-amber-100">How to use:</strong> Login to <a href="https://eacademics.iitd.ac.in" target="_blank" rel="noopener noreferrer" className="underline text-amber-300 hover:text-amber-100">eAcads</a> → DevTools (F12) → Application → Cookies → Copy <code className="bg-amber-400/30 px-1.5 py-0.5 rounded font-bold text-amber-100">JSESSIONID</code>
+            </p>
+          </div>
         </div>
 
         <button
           type="submit"
-          className="w-full bg-white/10 hover:bg-white/20 text-white font-semibold py-3 px-6 rounded-lg border border-white/10 transition-all flex items-center justify-center gap-2"
+          disabled={isUpdating}
+          className="w-full bg-white/10 hover:bg-white/20 text-white font-semibold py-3 px-6 rounded-lg border border-white/10 transition-all flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
         >
-          <Save size={18} />
-          Update Configuration
+          {isUpdating ? <Loader2 size={18} className="animate-spin" /> : <Save size={18} />}
+          {isUpdating ? 'Updating...' : 'Update Configuration'}
         </button>
       </form>
     </div>

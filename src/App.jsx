@@ -98,12 +98,20 @@ function App() {
           <div className="inline-flex items-center justify-center p-3 bg-white/5 rounded-2xl mb-4 border border-white/10 shadow-2xl">
             <GraduationCap size={40} className="text-blue-400" />
           </div>
-          <h1 className="text-5xl font-extrabold bg-clip-text text-transparent bg-gradient-to-r from-blue-300 via-purple-300 to-pink-300 tracking-tight mb-4">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold bg-clip-text text-transparent bg-gradient-to-r from-blue-300 via-purple-300 to-pink-300 tracking-tight mb-4">
             Vindy Chemical Course Viewer
           </h1>
-          <p className="text-gray-400 text-lg max-w-2xl mx-auto">
+          <p className="text-gray-400 text-base sm:text-lg max-w-2xl mx-auto mb-6">
             Configure the session and fetch data for students individually.
           </p>
+          
+          {/* Privacy Disclaimer */}
+          <div className="inline-flex items-center gap-2 px-4 py-2 bg-emerald-500/10 border border-emerald-500/30 rounded-full animate-pulse">
+            <span className="w-2 h-2 bg-emerald-400 rounded-full"></span>
+            <p className="text-emerald-300 text-xs sm:text-sm font-medium">
+              🔒 Your data is safe — we don't collect or store any information from eAcads.
+            </p>
+          </div>
         </header>
 
         <InputSection onConfigUpdate={handleConfigUpdate} />
