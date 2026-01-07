@@ -4,7 +4,7 @@ import { Settings, Link as LinkIcon, Key, Save, Loader2 } from 'lucide-react';
 import toast from 'react-hot-toast';
 
 const InputSection = ({ onConfigUpdate }) => {
-  const [fullUrl, setFullUrl] = useState('https://eacademics.iitd.ac.in/sportal/getCommonQueryWithId/b5cdcde8-cb9a-11ec-8bf3-005056b25364?drive=1&action=2&userid=162371&_=1764179786714');
+  const [fullUrl, setFullUrl] = useState('https://eacademics.iitd.ac.in/sportal/getCommonQueryWithId/5e7770ae-a21b-11e7-be40-3860777b8b41?drive=2&action=1&userid=162406&_=1767771439419');
   const [cookie, setCookie] = useState('A23F22289F35AEDBB5CF13EA1D5CE4D2');
   const [isUpdating, setIsUpdating] = useState(false);
 

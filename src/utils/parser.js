@@ -6,17 +6,22 @@
 export const parseCourseData = (data) => {
   if (!Array.isArray(data)) return [];
 
-  return data
-    // .filter((course) => course.drop_flag !== true) // Filter removed as per user request
-    .map((course) => ({
-      course_code: course.course_code?.trim() || "",
-      course_name: course.course_name?.replace(/\s+/g, ' ').trim() || "",
-      total_credit: parseFloat(course.total_credit) || 0,
-      slot_name: course.slot_name?.trim() || "",
-      course_type_code: course.course_type_code?.trim() || "",
-      instructor_name: course.instructor_name?.replace(/\s+/g, ' ').trim() || "",
-      drop_flag: course.drop_flag === true // Pass this flag for styling
-    }));
+  const courses = data.map((course) => ({
+    course_code: course.course_code?.trim() || "",
+    course_name: course.course_name?.replace(/\s+/g, ' ').trim() || "",
+    total_credit: parseFloat(course.total_credit) || 0,
+    slot_name: course.slot_name?.trim() || "",
+    course_type_code: course.course_type_code?.trim() || "",
+    instructor_name: course.instructor_name?.replace(/\s+/g, ' ').trim() || "",
+    // s_status: 0 = active, 2 = dropped
+    is_dropped: course.s_status === 2 || course.s_status === "2"
+  }));
+
+  // Sort: active courses first, dropped courses at the bottom
+  return courses.sort((a, b) => {
+    if (a.is_dropped === b.is_dropped) return 0;
+    return a.is_dropped ? 1 : -1;
+  });
 };
 
 /**
@@ -31,7 +36,8 @@ export const generateCreditSummary = (courses) => {
   let nrCredits = 0;
 
   courses.forEach((course) => {
-    // if (course.drop_flag) return; // Removed as per user request to only exclude NR
+    // Skip dropped courses from credit calculation
+    if (course.is_dropped) return;
 
     const category = course.course_type_code || "Unknown";
     const credits = course.total_credit;
